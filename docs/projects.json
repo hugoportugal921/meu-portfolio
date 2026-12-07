@@ -81,5 +81,37 @@
     ],
     "downloadURL": null,
     "repositoryVisibility": "private"
+  },
+  {
+    "slug": "ltq-analytics",
+    "number": "04",
+    "category": "ENGENHARIA METALÚRGICA & ANÁLISE DE DADOS",
+    "title": "LTQ Analytics — CEP, Secagem, PFMEA, 5W2H e Power BI",
+    "description": "Projeto Lean Six Sigma Green Belt (DMAIC) aplicado a um Laminador de Tiras a Quente (180 bobinas, 4 graus de aço, do Forno à Secagem). Integra cartas de controle I-MR, capabilidade Cp/Cpk dinâmica por aço, ANOVA, regressão linear, matriz PFMEA, plano 5W2H, confiabilidade de laminadores (R1–F7) e modelagem Star Schema com medidas DAX.",
+    "tags": [
+      "Power BI & DAX",
+      "CEP / Six Sigma",
+      "PFMEA & 5W2H",
+      "Python / Colab"
+    ],
+    "preview": "dashboard",
+    "icon": "database",
+    "navigationTitle": "LTQ Analytics",
+    "demoURL": "https://hugoportugal921.github.io/ltq-analytics-cep-fmea-powerbi/",
+    "demoNote": "Demonstração interativa com filtros dinâmicos por mês, turno, grau de aço e etapa, além de base Excel para Power BI, relatório PDF e notebook Google Colab.",
+    "demos": [
+      {
+        "label": "Abrir dashboard",
+        "url": "https://hugoportugal921.github.io/ltq-analytics-cep-fmea-powerbi/",
+        "repositoryKey": "ltq-analytics"
+      },
+      {
+        "label": "Relatório PDF",
+        "url": "https://hugoportugal921.github.io/ltq-analytics-cep-fmea-powerbi/relatorio_tecnico_ltq_dmaic.pdf",
+        "repositoryKey": "ltq-analytics"
+      }
+    ],
+    "downloadURL": "https://hugoportugal921.github.io/ltq-analytics-cep-fmea-powerbi/projeto_ltq_powerbi_base.xlsx",
+    "repositoryVisibility": "public"
   }
 ]
