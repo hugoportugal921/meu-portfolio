@@ -355,57 +355,7 @@ html[data-theme=dark]{color-scheme:dark;--bg:#101612;--surface:#18201a;--soft:#2
     $('#projectSearch').value = ''; $('[data-filter="todos"]').click(); $('#projectSearch').focus();
   });
 
-  const modules = {
-    portal: { n: '01', icon: 'layout', title: 'Portal do estudante', intro: 'Acompanhamento de inscrições e comunicação com estudantes.', responsibility: 'Cadastro, consulta de etapas e envio de documentos.', decision: 'Controle de acesso por perfil, validação de entradas e minimização dos dados coletados.' },
-    inscricoes: { n: '02', icon: 'form', title: 'Inscrições e análises', intro: 'Recebimento e análise de solicitações de bolsas.', responsibility: 'Registrar inscrições, acompanhar pendências e configurar avaliações.', decision: 'Estados definidos, histórico de decisões e evidências por solicitação.' },
-    regras: { n: '03', icon: 'workflow', title: 'Motor de regras', intro: 'Critérios de elegibilidade e concessão por programa.', responsibility: 'Aplicar critérios para Bolsa Aluno, Permanência, Moradia e pós-graduação.', decision: 'Versionamento de regras, justificativas auditáveis e parametrização sem acoplamento às interfaces.' },
-    concessoes: { n: '04', icon: 'layers', title: 'Concessões', intro: 'Formalização e acompanhamento das concessões.', responsibility: 'Registrar decisões e acompanhar os eventos de cada benefício.', decision: 'Segregação de funções, permissões específicas e rastreabilidade de alterações.' },
-    auditoria: { n: '05', icon: 'shield', title: 'Auditoria e relatórios', intro: 'Histórico e informações para transparência e governança.', responsibility: 'Disponibilizar histórico e informações consolidadas para auditoria.', decision: 'Trilha de eventos, proteção das evidências e controles de acesso aos relatórios.' },
-    integracoes: { n: '06', icon: 'code', title: 'Integrações', intro: 'Conexão planejada entre módulos e serviços.', responsibility: 'Organizar a troca de informações por serviços e APIs.', decision: 'Contratos de API, comunicação HTTPS/TLS, autenticação apropriada e tratamento de falhas.' }
-  };
-  const moduleExamples = {"portal": "O estudante acompanha a inscrição e envia documentos.", "inscricoes": "A equipe acompanha pendências documentais antes da decisão.", "regras": "A análise aplica os critérios da bolsa e registra a regra e a justificativa.", "concessoes": "A equipe registra a concessão e acompanha o benefício.", "auditoria": "A auditoria consulta o histórico, as decisões e as evidências.", "integracoes": "Os módulos trocam dados por APIs autenticadas."};
-  const moduleKeys = Object.keys(modules);
-  let activeModule = 'portal';
-  function selectModule(key, focusTab = false) {
-    if (!modules[key]) return;
-    activeModule = key; const m = modules[key]; $('#moduleExample').textContent = moduleExamples[key];
-    $$('.module-tab').forEach(button => {
-      const selected = button.dataset.module === key;
-      button.setAttribute('aria-selected', String(selected)); button.tabIndex = selected ? 0 : -1;
-      if (selected && focusTab) { button.focus({ preventScroll: true }); button.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
-    });
-    $('#modulePanel').setAttribute('aria-labelledby', 'tab-' + key);
-    $('#moduleNumber').textContent = 'COMPONENTE ' + m.n + ' / 06';
-    $('#moduleIcon').replaceChildren(icon(m.icon));
-    for (const [id, field] of [['moduleTitle', 'title'], ['moduleIntro', 'intro'], ['moduleResponsibility', 'responsibility'], ['moduleDecision', 'decision']]) $('#' + id).textContent = m[field];
-  }
-  $$('.module-tab').forEach(button => button.addEventListener('click', () => selectModule(button.dataset.module)));
-  function stepModule(step, focus = false) {
-    selectModule(moduleKeys[(moduleKeys.indexOf(activeModule) + step + moduleKeys.length) % moduleKeys.length], focus);
-  }
-  $('#previousModule').addEventListener('click', () => stepModule(-1));
-  $('#nextModule').addEventListener('click', () => stepModule(1));
-  $('#moduleTabs').addEventListener('keydown', e => {
-    if (!e.target.matches('.module-tab')) return;
-    if (['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft', 'Home', 'End'].includes(e.key)) {
-      e.preventDefault();
-      if (e.key === 'Home') selectModule(moduleKeys[0], true);
-      else if (e.key === 'End') selectModule(moduleKeys.at(-1), true);
-      else stepModule(['ArrowDown', 'ArrowRight'].includes(e.key) ? 1 : -1, true);
-    }
-  });
-  const mobileTabs = matchMedia('(max-width:720px)');
-  const syncTabs = () => $('#moduleTabs').setAttribute('aria-orientation', mobileTabs.matches ? 'horizontal' : 'vertical');
-  mobileTabs.addEventListener('change', () => { syncTabs(); if (!mobileTabs.matches) closeMenu(); }); syncTabs();
-  selectModule('portal');
-  Object.values(modules).forEach(m => {
-    const article = document.createElement('article'); article.className = 'print-module';
-    const title = document.createElement('h3'); title.textContent = m.n + ' / ' + m.title;
-    const text = document.createElement('p'); text.textContent = m.responsibility;
-    article.append(title, text); $('#printModules').append(article);
-  });
-
-  // Detalhes dos projetos descritos no currículo, sem ampliar a evidência disponível.
+// Detalhes dos projetos descritos no currículo, sem ampliar a evidência disponível.
   const projectDetails = {
   "carros": {
     "kicker": "CIÊNCIA DE DADOS · REGRESSÃO",
