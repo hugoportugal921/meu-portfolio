@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Portfólio profissional: software, dados, automação, FinFlow e Power BI",
+  "description": "Portfólio profissional com quatro projetos: LTQ Analytics, Atlas BI, qualidade em chapas de aço e SIGSST",
   "scripts": {
     "start": "node serve.mjs",
     "test": "node --test tests/catalog.test.mjs tests/routes.test.mjs",
