@@ -326,7 +326,7 @@ html[data-theme=dark]{color-scheme:dark;--bg:#101612;--surface:#18201a;--soft:#2
   // Filtros combinados e busca com normalização de acentos.
   const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const cards = $$('.project-card');
-  const totalProjects = document.querySelectorAll('.project-card').length;
+  const totalProjects = cards.length;
   $('[data-filter="todos"] .count').textContent = totalProjects;
   $('#filterResult').textContent = totalProjects + (totalProjects === 1 ? ' projeto' : ' projetos') + ' · filtre por área ou explore os destaques.';
   const searchIndex = new Map(cards.map(card => [card, normalize(card.dataset.search + ' ' + card.textContent)]));
