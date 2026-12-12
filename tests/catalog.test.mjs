@@ -79,3 +79,18 @@ test('todas as fontes locais declaradas pelo CSS estão presentes',async()=>{
   assert.ok(fonts.length>0);
   for(const [,filename]of fonts)await access(new URL(filename,root));
 });
+
+test('página principal apresenta somente os quatro projetos selecionados',async()=>{
+  const html=await readFile(new URL('index.html',root),'utf8');
+  const start=html.indexOf('<div class="projects-grid" id="projectsGrid">');
+  const end=html.indexOf('<p class="filter-result"',start);
+  assert.ok(start>=0 && end>start,'grade de projetos encontrada');
+  const grid=html.slice(start,end);
+  assert.equal((grid.match(/<article class="project-card\\b/g)||[]).length,4);
+  for(const title of ['LTQ Analytics','Atlas BI','Qualidade em<br>chapas de aço','SIGSST']) assert.ok(grid.includes(title),title);
+  const demos=html.slice(html.indexOf('<div class="quick-demos"'),html.indexOf('<p class="examples-note"'));
+  assert.equal((demos.match(/class="quick-demo"/g)||[]).length,4);
+  assert.doesNotMatch(html,/id="sigb"|href="#sigb"/);
+  assert.match(html,/const cards = \\$\\$\\('.project-card'\\);/);
+  assert.match(html,/id="demoDialog"/);
+});
