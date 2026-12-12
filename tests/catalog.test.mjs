@@ -113,7 +113,7 @@ test('contador inicial acompanha os quatro cartões e a página técnica do aço
   assert.ok(page.includes('A400 (n=1.164)'));
   assert.ok(page.includes('Bumps foi a categoria mais frequente'));
   assert.ok(page.includes('Other_Faults foi a mais frequente'));
-  assert.ok(page.includes('não representam taxas por chapa'));
+  assert.ok(page.includes('Não representam taxas por chapa'));
   const analysis=await readFile(new URL('../projects/QualidadeChapasAco/analise_chapas_aco.py',import.meta.url),'utf8');
   const guide=await readFile(new URL('../projects/QualidadeChapasAco/README.md',import.meta.url),'utf8');
   assert.ok(analysis.includes('fetch_ucirepo(id=DATASET_ID)'));
