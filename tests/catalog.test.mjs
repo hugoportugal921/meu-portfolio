@@ -96,3 +96,30 @@ test('página principal apresenta somente os quatro projetos selecionados',async
   assert.ok(html.includes("const cards = $$('.project-card');"));
   assert.ok(html.includes('id="demoDialog"'));
 });
+
+test('contador inicial acompanha os quatro cartões e a página técnica do aço apresenta evidências',async()=>{
+  const html=await readFile(new URL('index.html',root),'utf8');
+  const cards=(html.match(/<article class="project-card\\b/g)||[]).length;
+  assert.equal(cards,4);
+  assert.match(html,/data-filter="todos"[^>]*>Todos <span class="count">4<\\/span>/);
+  assert.match(html,/const cards = \\$\\$\\('.project-card'\\);/);
+  assert.match(html,/const totalProjects = cards.length;/);
+  assert.match(html,/\\$\\(\'[data-filter="todos"] \\.count\'\\)\\.textContent = totalProjects;/);
+  assert.match(html,/\\$\\('#filterResult'\\)\\.textContent = totalProjects/);
+
+  const page=await readFile(new URL('dados/qualidade/index.html',root),'utf8');
+  assert.match(page,/tree\\/main\\/projects\\/QualidadeChapasAco/);
+  assert.match(page,/A300 \\(n=777\\)/);
+  assert.match(page,/A400 \\(n=1\\.164\\)/);
+  assert.match(page,/Bumps foi a categoria mais frequente/);
+  assert.match(page,/Other_Faults foi a mais frequente/);
+  assert.match(page,/não representam taxas por chapa/);
+  const analysis=await readFile(new URL('../projects/QualidadeChapasAco/analise_chapas_aco.py',import.meta.url),'utf8');
+  const guide=await readFile(new URL('../projects/QualidadeChapasAco/README.md',import.meta.url),'utf8');
+  assert.match(analysis,/fetch_ucirepo\\(id=DATASET_ID\\)/);
+  assert.match(analysis,/area_mediana_pixels/);
+  assert.match(analysis,/EXPECTED_ROWS = 1941/);
+  assert.match(guide,/10\\.24432\\/C5J88N/);
+  const css=await readFile(new URL('dados/assets/lab.css',root),'utf8');
+  assert.match(css,/\\.project-source/);
+});
